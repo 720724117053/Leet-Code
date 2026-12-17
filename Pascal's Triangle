@@ -1,0 +1,25 @@
+import java.util.ArrayList;
+import java.util.List;
+
+class Solution {
+    public List<List<Integer>> generate(int numRows) {
+        List<List<Integer>> triangle = new ArrayList<>(numRows);
+
+        for (int rowNum = 0; rowNum < numRows; rowNum++) {
+            List<Integer> row = new ArrayList<>(rowNum + 1);
+
+            for (int col = 0; col <= rowNum; col++) {
+                if (col == 0 || col == rowNum) {
+                    row.add(1);
+                } else {
+                    List<Integer> prevRow = triangle.get(rowNum - 1);
+                    row.add(prevRow.get(col - 1) + prevRow.get(col));
+                }
+            }
+
+            triangle.add(row);
+        }
+
+        return triangle;
+    }
+}
